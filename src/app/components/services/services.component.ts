@@ -19,28 +19,28 @@ export class ServicesComponent implements AfterViewInit {
   ];
 
   whyUs = [
-    { icon: '🎯', title: 'Results-Driven', desc: 'Every project is measured by real business impact — not just code shipped.' },
-    { icon: '⚡', title: 'Fast Delivery', desc: 'Agile sprints and CI/CD pipelines ensure your product ships on schedule.' },
-    { icon: '🔐', title: 'Enterprise Security', desc: 'SOC 2 compliant workflows and security-first engineering throughout.' },
-    { icon: '🌍', title: 'Global Expertise', desc: 'A distributed team of specialists across 12 countries and time zones.' }
+    { icon: '🧩', title: 'Full-Stack Range', desc: 'Comfortable across front-end, back-end and mobile, so features ship end to end.' },
+    { icon: '📡', title: 'Clean, Documented APIs', desc: 'RESTful services designed for clarity, documented with Swagger and tested in Postman.' },
+    { icon: '🏢', title: 'Real Team Experience', desc: 'Hands-on work in production teams at Ecoinsoft Solution and KiloIT.' },
+    { icon: '📚', title: 'Always Learning', desc: 'Continuously deepening my skills in Spring Boot, NestJS, Flutter and modern tooling.' }
   ];
 
   industries = [
-    { icon: '💰', label: 'Financial Services & Trading' },
-    { icon: '🏥', label: 'Healthcare & MedTech' },
-    { icon: '🛒', label: 'E-Commerce & Retail' },
-    { icon: '🎮', label: 'Gaming & Entertainment' },
-    { icon: '⚡', label: 'Energy & Utilities' },
-    { icon: '🏭', label: 'Manufacturing & Supply Chain' },
-    { icon: '📦', label: 'Logistics & Transportation' },
-    { icon: '🌐', label: 'SaaS & AI Solutions' }
+    { icon: '📊', label: 'Admin Dashboards' },
+    { icon: '🔌', label: 'REST APIs & Microservices' },
+    { icon: '🛒', label: 'E-Commerce Platforms' },
+    { icon: '📱', label: 'Cross-Platform Mobile Apps' },
+    { icon: '🧾', label: 'POS & Business Systems' },
+    { icon: '📨', label: 'Message Queue Integrations' },
+    { icon: '🗄️', label: 'Database Design & Tuning' },
+    { icon: '🌐', label: 'Responsive Websites' }
   ];
 
   faqs = [
-    { q: 'How long does a typical project take from kickoff to delivery?', a: 'Most projects range from 6–16 weeks depending on complexity. We begin with a 1-week discovery sprint to define scope, then move into iterative 2-week delivery cycles with regular demo checkpoints.', open: false },
-    { q: 'Do you provide ongoing support after the project is delivered?', a: 'Absolutely. We offer flexible retainer packages for post-launch support, monitoring, model retraining, and feature expansions. You\'ll have a dedicated account manager and SLA-backed response times.', open: false },
-    { q: 'What technology stack do you primarily use?', a: 'We\'re stack-agnostic but specialize in Python, PyTorch, TensorFlow, React, Angular, Node.js, AWS, GCP, Kubernetes, and Spark. We always recommend the best tools for your specific use case.', open: false },
-    { q: 'Can you integrate with our existing systems?', a: 'Yes — integration is often a core part of our work. Whether connecting to legacy ERPs, CRMs, data warehouses, or third-party APIs, we design solutions that fit seamlessly into your existing infrastructure.', open: false }
+    { q: 'Are you open to job offers or freelance projects?', a: 'Yes. I\'m open to full-time developer roles as well as freelance and contract projects. The quickest way to reach me is the contact form below or Telegram.', open: false },
+    { q: 'What technology stack do you work with?', a: 'Back-end: Java Spring Boot, Grails/Groovy and NestJS. Front-end: Angular and React. Mobile: Flutter. Data and tooling: MySQL, Redis, RabbitMQ, Docker, Swagger and Postman.', open: false },
+    { q: 'What is your educational background?', a: 'I hold a Bachelor\'s degree in Information Technology from the Royal University of Phnom Penh (RUPP).', open: false },
+    { q: 'Where are you based?', a: 'I\'m based in Phnom Penh, Cambodia (UTC+7). Feel free to get in touch about on-site or remote opportunities.', open: false }
   ];
 
   ngAfterViewInit(): void {

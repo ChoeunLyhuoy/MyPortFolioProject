@@ -1,10 +1,12 @@
 {
   "name": "nexadata-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:ui": "ng serve --configuration ui",
     "build": "ng build --base-href /",
+    "build:ui": "ng build --configuration production,ui --base-href /",
     "build:subpath": "ng build --base-href /portfolio/choeunlyhuoy/",
     "watch": "ng build --watch --configuration development"
   },

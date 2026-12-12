@@ -1,5 +1,6 @@
 import { Component, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-about',
@@ -12,13 +13,18 @@ import { CommonModule } from '@angular/common';
 export class AboutComponent implements AfterViewInit {
   isMobile = false;
 
-  constructor() {
+  constructor(private toast: ToastService) {
     if (typeof window !== 'undefined') {
       const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
       const isSmall = window.innerWidth <= 1024;
       this.isMobile = isSmall || isTouch;
     }
   }
+  onCvClick(ev: MouseEvent): void {
+    this.toast.show('📥', this.isMobile ? 'Opening CV…' : 'CV downloading…', 'Thanks for your interest!');
+    window.dispatchEvent(new CustomEvent('fx-burst', { detail: { x: ev.clientX, y: ev.clientY, count: 50 } }));
+  }
+
   metrics = [
     { num: '4', label: 'Years of Study' },
     { num: '3', label: 'Work Roles' },

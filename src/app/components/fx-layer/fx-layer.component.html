@@ -1,0 +1,39 @@
+<canvas #fx class="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- Toasts -->
+<div class="toast-stack" role="status" aria-live="polite">
+  <div class="toast" *ngFor="let t of toast.toasts(); trackBy: trackToast" (click)="toast.dismiss(t.id)">
+    <span class="toast-ico">{{ t.icon }}</span>
+    <span class="toast-body">
+      <strong>{{ t.title }}</strong>
+      <small *ngIf="t.text">{{ t.text }}</small>
+    </span>
+    <span class="toast-bar"></span>
+  </div>
+</div>
+
+<!-- Back to top with scroll-progress ring -->
+<button class="to-top" [class.show]="showTop" (click)="scrollTop()" aria-label="Back to top">
+  <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+    <circle cx="24" cy="24" r="20" class="ring-bg" />
+    <circle #topRing cx="24" cy="24" r="20" class="ring" [attr.stroke-dasharray]="ringLen" [attr.stroke-dashoffset]="ringLen" />
+  </svg>
+  <span class="arrow">↑</span>
+</button>
+
+<!-- Keyboard shortcuts -->
+<div class="kb-backdrop" *ngIf="showShortcuts" (click)="showShortcuts = false">
+  <div class="kb-modal" (click)="$event.stopPropagation()" role="dialog" aria-label="Keyboard shortcuts">
+    <header>
+      <p class="kb-kicker">Power user</p>
+      <h3>Keyboard shortcuts</h3>
+    </header>
+    <ul>
+      <li *ngFor="let s of shortcuts">
+        <span>{{ s.label }}</span>
+        <span class="keys"><kbd *ngFor="let k of s.keys">{{ k }}</kbd></span>
+      </li>
+    </ul>
+    <p class="kb-hint">Psst… there's a hidden code. Think ↑ ↑ ↓ ↓ …</p>
+  </div>
+</div>

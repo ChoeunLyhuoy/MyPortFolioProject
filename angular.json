@@ -16,10 +16,17 @@
             "outputPath": "dist/nexadata-portfolio",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
-            "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["src/styles.css"],
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
             "scripts": [],
             "baseHref": "/"
           },
@@ -28,7 +35,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
+                  "maximumWarning": "700kb",
                   "maximumError": "1mb"
                 },
                 {
@@ -43,6 +50,14 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "ui": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/config/api.config.ts",
+                  "with": "src/app/config/api.config.ui.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -55,6 +70,9 @@
             },
             "development": {
               "buildTarget": "nexadata-portfolio:build:development"
+            },
+            "ui": {
+              "buildTarget": "nexadata-portfolio:build:development,ui"
             }
           },
           "defaultConfiguration": "development"
