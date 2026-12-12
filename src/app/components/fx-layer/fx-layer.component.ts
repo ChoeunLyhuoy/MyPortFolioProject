@@ -190,6 +190,9 @@ export class FxLayerComponent implements AfterViewInit, OnDestroy {
   }
 
   private onPointerDown(e: PointerEvent): void {
+    // Mouse clicks only. On phones/tablets every scroll starts with a finger "pointerdown",
+    // which sprayed sparks over the content while scrolling.
+    if (e.pointerType !== 'mouse' || this.isPhone()) return;
     const el = e.target as HTMLElement;
     if (el?.closest('input, textarea, select, .chat-window, .ss-panel')) return;
     const interactive = !!el?.closest('a, button, .btn, .portfolio-card, .icon-card');
