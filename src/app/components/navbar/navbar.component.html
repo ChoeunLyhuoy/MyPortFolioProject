@@ -61,6 +61,14 @@
       </button>
       <button class="btn btn-primary nav-btn desktop-only" (click)="scrollTo('contact')">Get Started</button>
       
+      <!-- Chat lives in the top bar on phones (no floating button over content) -->
+      <button class="icon-btn nav-chat" (click)="toggleChat()" aria-label="Open chat assistant" *ngIf="layout === 'navbar'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path>
+        </svg>
+        <span class="nav-chat-dot"></span>
+      </button>
+
       <!-- Hamburger only for mobile navbar mode -->
       <button class="hamburger" [class.open]="mobileOpen" (click)="toggleMobile()" *ngIf="layout === 'navbar'">
         <span></span><span></span><span></span>

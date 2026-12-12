@@ -167,6 +167,8 @@
 .value-ico { 
   font-size: 1.5rem; 
   width: 48px; height: 48px;
+  min-width: 48px;
+  flex-shrink: 0; /* keep the icon box square on narrow phones (emoji was being clipped) */
   display: flex; align-items: center; justify-content: center;
   border-radius: 12px;
 }
@@ -242,4 +244,11 @@
 @media (max-width: 768px) {
   .about-section { padding: 80px 0; }
   .profile-card { padding: 40px 24px; }
+}
+
+/* Phones: stacked full-width CTA buttons */
+@media (max-width: 600px) {
+  .cta-banner { padding: 40px 22px; margin-top: 64px; }
+  .cta-btns { flex-direction: column; width: 100%; gap: 12px; }
+  .cta-btns .btn { width: 100%; justify-content: center; white-space: nowrap; }
 }

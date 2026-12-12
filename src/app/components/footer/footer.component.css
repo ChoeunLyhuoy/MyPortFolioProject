@@ -194,7 +194,7 @@
   .kbd-hint { display: none; }
 }
 @media (max-width: 600px) {
-  .footer-v2 { padding: 56px 0 120px; } /* room for floating buttons */
+  .footer-v2 { padding: 56px 0 32px; }
   .footer-cta { padding: 26px 22px; margin-bottom: 44px; }
   .cta-actions { width: 100%; flex-direction: column; }
   .cta-actions .btn { width: 100%; justify-content: center; }
@@ -202,4 +202,16 @@
   .contact-col { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .bottom-right { justify-content: center; }
+}
+
+
+/* Touch: comfortable tap targets for footer links (≥ 36px tall) */
+@media (max-width: 768px) {
+  .footer-col ul { gap: 2px; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 36px; }
+  .footer-col a::after { bottom: 6px; }
+  .contact-col ul { gap: 8px; }
+  .contact-col li > a, .contact-col li > span:last-child { padding-top: 0; min-height: 36px; display: inline-flex; align-items: center; }
+  .contact-col li { align-items: center; }
+  .top-link { min-height: 40px; padding: 0 8px; }
 }

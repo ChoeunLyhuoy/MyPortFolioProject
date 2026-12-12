@@ -545,6 +545,6 @@ main .section-label::before {
   /* Calmer chat button: the big pulse ring covered nearby text */
   .chat-toggle .pulse { display: none; }
 
-  /* Space so the last lines of the page are never under the buttons */
-  footer { padding-bottom: 96px !important; }
+  /* No floating back-to-top on phones: the footer has "↑ Top" */
+  .to-top { display: none !important; }
 }

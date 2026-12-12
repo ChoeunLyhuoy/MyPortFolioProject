@@ -73,6 +73,7 @@
   transition: gap .3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .service-link:hover { gap: 16px; color: var(--cyan); }
+@media (max-width: 768px) { .service-link { min-height: 40px; padding: 6px 0; } }
 
 /* ── Why Choose Us ── */
 .why-section {
@@ -242,4 +243,18 @@
   .service-card { padding: 40px 24px; }
   .industries-grid { grid-template-columns: 1fr; gap: 16px; }
   .faq-q { padding: 24px; font-size: 1rem; }
+}
+
+/* Small phones: one card per row so text isn't squeezed into narrow columns */
+@media (max-width: 520px) {
+  .why-section { grid-template-columns: 1fr; gap: 16px; margin-top: 64px; }
+}
+
+/* Tablets / large phones: two "What I Can Build" cards per row instead of one tall list */
+@media (min-width: 481px) and (max-width: 768px) {
+  .industries-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (max-width: 480px) {
+  .industries-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .industry-card { padding: 18px 10px; }
 }

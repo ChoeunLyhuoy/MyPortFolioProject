@@ -381,3 +381,19 @@
   
   .navbar.sidebar-mode .nav-label { display: block; font-size: 0.52rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
 }
+
+
+/* Chat button in the top bar — phones only */
+.nav-chat { display: none; position: relative; }
+.nav-chat-dot {
+  position: absolute;
+  top: 9px; right: 9px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+@media (max-width: 768px) {
+  .nav-chat { display: flex; width: 46px; height: 46px; border-radius: 14px; }
+  .nav-actions { gap: 10px; }
+}

@@ -518,9 +518,10 @@
   }
 }
 
-@media (max-width: 480px) {
+/* Phones: no floating button (chat opens from the top bar) and the window is a bottom sheet */
+@media (max-width: 768px) {
   .chat-toggle {
-    display: flex !important;
+    display: none !important;
   }
 
   .chatbot-container {
