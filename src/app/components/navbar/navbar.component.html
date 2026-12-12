@@ -61,7 +61,14 @@
       </button>
       <button class="btn btn-primary nav-btn desktop-only" (click)="scrollTo('contact')">Get Started</button>
       
-      <!-- Chat lives in the top bar on phones (no floating button over content) -->
+      <button class="icon-btn nav-design" (click)="openDesign()" aria-label="Design versions" title="Design versions">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/>
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.01-.24-.27-.38-.62-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.97-4.5-9-10-9z"/>
+        </svg>
+      </button>
+
+      <!-- Chat lives in the top bar on phones/tablets (no floating button over content) -->
       <button class="icon-btn nav-chat" (click)="toggleChat()" aria-label="Open chat assistant" *ngIf="layout === 'navbar'">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path>

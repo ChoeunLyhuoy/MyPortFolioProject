@@ -393,7 +393,12 @@
   background: #22c55e;
   box-shadow: 0 0 0 2px var(--bg);
 }
-@media (max-width: 768px) {
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
   .nav-chat { display: flex; width: 46px; height: 46px; border-radius: 14px; }
   .nav-actions { gap: 10px; }
+}
+/* Large touch screens (e.g. iPad landscape) have no ☰ menu, so the design panel gets a top-bar button */
+.nav-design { display: none; }
+@media (min-width: 1025px) and (hover: none) and (pointer: coarse) {
+  .nav-design { display: flex; }
 }

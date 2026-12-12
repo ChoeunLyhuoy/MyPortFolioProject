@@ -635,3 +635,10 @@
 @media (max-width: 1024px) {
   :host-context(body.sidebar-layout) .chatbot-container { bottom: 110px; }
 }
+
+/* Tablets, landscape phones and other touch screens wider than 768px:
+   no floating chat button either — chat opens from the top bar and the window sits in the corner */
+@media (min-width: 769px) and (max-width: 1024px), (min-width: 769px) and (hover: none) and (pointer: coarse) {
+  .chat-toggle { display: none !important; }
+  .chat-window { bottom: 0; max-height: calc(100dvh - 110px); }
+}

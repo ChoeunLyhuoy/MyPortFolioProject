@@ -529,8 +529,9 @@ main .section-label::before {
 }
 
 
-/* ═══════════ v3.1: floating buttons never sit on content on phones ═══════════ */
-@media (max-width: 768px) {
+/* ═══════════ v3.1: floating buttons never sit on content on phones, tablets or any touch screen
+   (portrait AND landscape) ═══════════ */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
   /* Design panel lives in the ☰ menu on phones — one less button over content */
   .ss-toggle { display: none !important; }
 
