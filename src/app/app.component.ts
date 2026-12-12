@@ -217,11 +217,23 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   // ── Top scroll progress bar ──
   private bindScrollProgress(): void {
     let raf = 0;
+    let lastY = window.scrollY;
+    let hidden = false;
     const update = () => {
       raf = 0;
+      const y = window.scrollY;
       const bar = document.querySelector<HTMLElement>('.scroll-progress');
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+
+      // Floating buttons get out of the way while scrolling down; they return on scroll up
+      // or near the end of the page (CSS applies this on phones only).
+      const delta = y - lastY;
+      const nearEnd = max - y < 80;
+      if (!hidden && delta > 6 && y > 300 && !nearEnd) hidden = true;
+      else if (hidden && (delta < -6 || nearEnd || y < 300)) hidden = false;
+      document.body.classList.toggle('fab-hide', hidden);
+      if (Math.abs(delta) > 6) lastY = y;
     };
     this.listen(window, 'scroll', () => { if (!raf) raf = requestAnimationFrame(update); });
     update();

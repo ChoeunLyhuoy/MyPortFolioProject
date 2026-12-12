@@ -91,7 +91,7 @@ export class FxLayerComponent implements AfterViewInit, OnDestroy {
     const desktop = window.matchMedia('(hover: hover)').matches;
     setTimeout(() => this.toast.show('👋', `${part}, welcome!`,
       desktop ? 'Press ? for keyboard shortcuts, or try the 🎨 button for new design versions.'
-              : 'Tap the 🎨 button to try different design versions.', 6000), 2200);
+              : 'Open the ☰ menu → Design Versions to try a new look.', 6000), 2200);
   }
 
   // ───────── back to top ─────────

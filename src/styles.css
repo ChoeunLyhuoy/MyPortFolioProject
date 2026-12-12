@@ -527,3 +527,24 @@ main .section-label::before {
   .btn { min-height: 48px; }
   .glass-card:hover { transform: none; }
 }
+
+
+/* ═══════════ v3.1: floating buttons never sit on content on phones ═══════════ */
+@media (max-width: 768px) {
+  /* Design panel lives in the ☰ menu on phones — one less button over content */
+  .ss-toggle { display: none !important; }
+
+  /* Slide floating buttons away while scrolling down (class set in AppComponent) */
+  .to-top,
+  .chatbot-container {
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-out), translate 0.4s var(--ease-out) !important;
+  }
+  body.fab-hide:not(.chat-active) .chatbot-container { translate: 0 calc(100% + 40px); }
+  body.fab-hide:not(.chat-active) .to-top { translate: 0 calc(100% + 40px); opacity: 0; pointer-events: none; }
+
+  /* Calmer chat button: the big pulse ring covered nearby text */
+  .chat-toggle .pulse { display: none; }
+
+  /* Space so the last lines of the page are never under the buttons */
+  footer { padding-bottom: 96px !important; }
+}
