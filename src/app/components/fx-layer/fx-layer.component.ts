@@ -88,14 +88,22 @@ export class FxLayerComponent implements AfterViewInit, OnDestroy {
     } catch { /* storage blocked */ }
     const h = new Date().getHours();
     const part = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-    const desktop = window.matchMedia('(hover: hover)').matches;
+    // Phones: skip the welcome toast entirely — on a small screen it covers the hero content.
+    if (this.isPhone()) return;
     setTimeout(() => this.toast.show('👋', `${part}, welcome!`,
-      desktop ? 'Press ? for keyboard shortcuts, or try the 🎨 button for new design versions.'
-              : 'Open the ☰ menu → Design Versions to try a new look.', 6000), 2200);
+      'Press ? for keyboard shortcuts, or try the 🎨 button for new design versions.', 6000), 2200);
   }
 
   // ───────── back to top ─────────
+  private isPhone(): boolean {
+    return window.innerWidth <= 768 || window.matchMedia('(hover: none)').matches;
+  }
+
   private onScroll(): void {
+    // Phones: toasts sit over content, so any scroll (after a short grace period) dismisses them.
+    if (this.toast.toasts().length && this.isPhone() && Date.now() - this.toast.lastShownAt > 700) {
+      this.zone.run(() => this.toast.clear());
+    }
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const show = y > 600;

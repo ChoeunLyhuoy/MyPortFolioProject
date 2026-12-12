@@ -87,7 +87,10 @@
   .to-top { left: 20px; bottom: 24px; width: 44px; height: 44px; }
   :host-context(body.sidebar-layout) .to-top { left: 20px; bottom: 114px; }
   .toast-stack { top: calc(var(--nav-h) + 10px); right: 12px; left: 12px; align-items: center; }
-  .toast { width: 100%; max-width: 420px; padding: 12px 14px; }
+  .toast { width: 100%; max-width: 420px; padding: 10px 14px; gap: 10px; border-radius: 12px; }
+  .toast-ico { font-size: 1.15rem; }
+  .toast-body strong { font-size: 0.86rem; }
+  .toast-body small { font-size: 0.76rem; }
 }
 
 /* ── Shortcuts modal ── */
