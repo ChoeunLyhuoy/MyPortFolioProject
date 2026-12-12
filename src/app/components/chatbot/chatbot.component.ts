@@ -2,7 +2,26 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ChatbotService } from '../../services/chatbot.service';
-import { API_BASE_URL } from '../../config/api.config';
+import { API_BASE_URL, BACKEND_ENABLED } from '../../config/api.config';
+import { DesignService, DesignState } from '../../services/design.service';
+
+const DESIGN_ACTIONS: Record<string, Partial<DesignState>> = {
+  bg_aurora: { scene: 'galaxy' }, bg_grid: { scene: 'grid' }, bg_clean: { scene: 'clean' },
+  bg_waves: { scene: 'waves' }, bg_network: { scene: 'network' },
+  corners_sharp: { corners: 'sharp' }, corners_default: { corners: 'default' }, corners_playful: { corners: 'playful' },
+  color_default: { palette: 'ocean' }, color_emerald: { palette: 'emerald' }, color_purple: { palette: 'nebula' }, color_sunset: { palette: 'sunset' },
+};
+
+/** Keyword router used when no backend is available (UI-only deploy or server down). */
+const LOCAL_INTENTS: [RegExp, string][] = [
+  [/\b(cv|resume|résumé)\b/i, 'download_cv'],
+  [/project|portfolio|work|app|showcase/i, 'portfolio'],
+  [/process|workflow|method|how do you/i, 'workflow'],
+  [/tech|stack|skill|language|framework|angular|react|flutter|java|spring/i, 'tech'],
+  [/style|theme|layout|design|color|colour|background|ui/i, 'layouts'],
+  [/contact|hire|email|reach|talk|collab|job/i, 'contact'],
+  [/about|who|education|study|rupp|experience|career/i, 'about'],
+];
 
 interface ChatMessage {
   text: string;
@@ -25,6 +44,7 @@ interface ChatSuggestion {
 })
 export class ChatbotComponent implements OnInit {
   private http = inject(HttpClient);
+  private design = inject(DesignService);
 
   isOpen = false;
   isMaximized = false;
@@ -110,7 +130,21 @@ export class ChatbotComponent implements OnInit {
     this.sendToBot(suggestion.text, suggestion);
   }
 
+  /** Answer from the built-in knowledge when there is no server to ask. */
+  private answerLocally(message: string, suggestion?: ChatSuggestion) {
+    if (suggestion) { this.handleLocalSuggestion(suggestion); return; }
+    const hit = LOCAL_INTENTS.find(([re]) => re.test(message));
+    if (hit) { this.handleLocalSuggestion({ text: message, action: hit[1] }); return; }
+    this.isTyping = true;
+    setTimeout(() => {
+      this.isTyping = false;
+      this.addBotMessage("I'm running in **offline mode**, so I answer from what I already know about Choeun. Try one of these topics, or ask about projects, skills, the CV or how to get in touch:");
+      this.suggestions = [...this.initialSuggestions];
+    }, 500);
+  }
+
   sendToBot(message: string, suggestionFallback?: ChatSuggestion) {
+    if (!BACKEND_ENABLED) { this.answerLocally(message, suggestionFallback); return; }
     this.isTyping = true;
     this.suggestions = [];
 
@@ -141,14 +175,9 @@ export class ChatbotComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Chatbot API error, falling back to local handler:', err);
-        if (suggestionFallback) {
-          this.handleLocalSuggestion(suggestionFallback);
-        } else {
-          this.isTyping = false;
-          this.addBotMessage("I am experiencing connection issues. Please try again or select one of these topics:");
-          this.suggestions = [...this.initialSuggestions];
-        }
+        console.warn('Chatbot API unavailable, answering locally:', err?.status);
+        this.isTyping = false;
+        this.answerLocally(message, suggestionFallback);
       }
     });
   }
@@ -172,38 +201,9 @@ export class ChatbotComponent implements OnInit {
       window.dispatchEvent(new CustomEvent('max-out-skills'));
       this.scrollTo('skills');
     }
-    else if (action === 'bg_aurora') {
-      document.body.classList.remove('bg-grid', 'bg-clean');
-    }
-    else if (action === 'bg_grid') {
-      document.body.classList.remove('bg-clean');
-      document.body.classList.add('bg-grid');
-    }
-    else if (action === 'bg_clean') {
-      document.body.classList.remove('bg-grid');
-      document.body.classList.add('bg-clean');
-    }
-    else if (action === 'corners_sharp') {
-      document.body.classList.remove('corners-playful');
-      document.body.classList.add('corners-sharp');
-    }
-    else if (action === 'corners_default') {
-      document.body.classList.remove('corners-sharp', 'corners-playful');
-    }
-    else if (action === 'corners_playful') {
-      document.body.classList.remove('corners-sharp');
-      document.body.classList.add('corners-playful');
-    }
-    else if (action === 'color_default') {
-      document.body.classList.remove('theme-emerald', 'theme-purple');
-    }
-    else if (action === 'color_emerald') {
-      document.body.classList.remove('theme-purple');
-      document.body.classList.add('theme-emerald');
-    }
-    else if (action === 'color_purple') {
-      document.body.classList.remove('theme-emerald');
-      document.body.classList.add('theme-purple');
+    else if (DESIGN_ACTIONS[action]) {
+      // Route style events through DesignService so the 3D scene + switcher stay in sync.
+      this.design.update(DESIGN_ACTIONS[action]);
     }
     else if (action === 'layout_nav') {
       window.dispatchEvent(new CustomEvent('layout-toggle', { detail: { layout: 'navbar' } }));
@@ -288,6 +288,21 @@ export class ChatbotComponent implements OnInit {
       this.isTyping = false;
       const action = suggestion.action;
 
+      // ── DESIGN EVENTS (palette / background / corners) ──
+      if (DESIGN_ACTIONS[action]) {
+        this.design.update(DESIGN_ACTIONS[action]);
+        const isBg = action.startsWith('bg_');
+        const isColor = action.startsWith('color_');
+        this.addBotMessage(`Done! Applied **${suggestion.text.replace(/^[^\p{L}]+/u, '')}**. You can fine-tune everything from the 🎨 palette button on the right edge.`);
+        this.suggestions = [
+          isBg ? { text: '✨ Try Other Backgrounds', action: 'style_backgrounds' }
+            : isColor ? { text: '🎨 Try Other Colors', action: 'style_colors' }
+            : { text: '📐 Try Other Corners', action: 'style_corners' },
+          { text: '🏠 Home', action: 'reset' },
+        ];
+        return;
+      }
+
       // ── PROJECTS ──
       if (action === 'portfolio') {
         this.scrollTo('portfolio'); // SYNC PAGE SCROLL
@@ -363,8 +378,10 @@ export class ChatbotComponent implements OnInit {
       else if (action === 'style_backgrounds') {
         this.addBotMessage("The background drives the mood. What kind of atmosphere do you want?");
         this.suggestions = [
-          { text: '🌌 Aurora Blobs (Default)', action: 'bg_aurora' },
-          { text: '🕸️ Cyber Grid', action: 'bg_grid' },
+          { text: '🌌 3D Galaxy (Default)', action: 'bg_aurora' },
+          { text: '🌊 3D Wave Field', action: 'bg_waves' },
+          { text: '🕸️ 3D Network Sphere', action: 'bg_network' },
+          { text: '📐 Cyber Grid', action: 'bg_grid' },
           { text: '⚪ Clean & Minimal', action: 'bg_clean' },
           { text: '🔙 Back to Layouts', action: 'layouts' }
         ];
@@ -418,6 +435,7 @@ export class ChatbotComponent implements OnInit {
           { text: '🔷 Default Blue', action: 'color_default' },
           { text: '🟩 Emerald Green', action: 'color_emerald' },
           { text: '🟪 Royal Purple', action: 'color_purple' },
+          { text: '🟧 Sunset Orange', action: 'color_sunset' },
           { text: '🔙 Back to Layouts', action: 'layouts' }
         ];
       }

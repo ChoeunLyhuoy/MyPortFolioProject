@@ -37,6 +37,7 @@
   opacity: .7;
   transition: opacity .3s;
 }
+.brands:hover .track { animation-play-state: paused; }
 .brand-item:hover { opacity: 1; color: #fff; }
 :host-context(.light-theme) .brand-item:hover { color: var(--blue); }
 .brand-item img {

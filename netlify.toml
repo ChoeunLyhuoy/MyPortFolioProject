@@ -1,6 +1,10 @@
+# UI-only deploy: no backend needed. Use "npm run build" instead to call the Railway API.
 [build]
-  command = "npm run build"
+  command = "npm run build:ui"
   publish = "dist/nexadata-portfolio/browser"
+
+[build.environment]
+  NODE_VERSION = "20"
 
 [[redirects]]
   from = "/*"

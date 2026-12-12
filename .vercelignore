@@ -1,0 +1,2 @@
+# Frontend-only deploy: the Next.js backend is deployed separately (or not at all)
+backend/

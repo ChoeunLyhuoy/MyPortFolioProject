@@ -7,17 +7,18 @@
       <!-- Info Side -->
       <div class="contact-info reveal">
         <p class="section-label">Get In Touch</p>
-        <h2 class="contact-title">Contact <span>Us</span></h2>
-        <p class="contact-subtitle">Have a project in mind? We'd love to hear from you. Send us a message and we'll respond within 24 hours.</p>
+        <h2 class="contact-title">Let's Work <span>Together</span></h2>
+        <p class="contact-subtitle">Have a project, a job opportunity, or just a question? Send me a message and I'll get back to you within 24 hours.</p>
 
         <div class="contact-items">
-          <div class="contact-item" *ngFor="let item of contactItems">
+          <button type="button" class="contact-item" *ngFor="let item of contactItems" (click)="onItem(item, $event)">
             <div class="contact-ico">{{ item.icon }}</div>
-            <div>
+            <div class="item-text">
               <div class="item-title">{{ item.title }}</div>
               <div class="item-val">{{ item.value }}</div>
             </div>
-          </div>
+            <span class="item-hint">{{ item.hint }}</span>
+          </button>
         </div>
 
         <div class="social-links">
@@ -46,7 +47,7 @@
           <label class="form-label">Email Address</label>
           <div class="email-input-wrapper">
             <input class="form-input email-input-field" type="email" placeholder="alex@company.com" [(ngModel)]="form.email" name="email" [disabled]="otpSent" />
-            <button class="otp-send-btn" (click)="sendOtp()" [disabled]="sendingOtp || otpSent || !form.email">
+            <button *ngIf="backendEnabled" class="otp-send-btn" (click)="sendOtp()" [disabled]="sendingOtp || otpSent || !form.email">
               <span *ngIf="!sendingOtp && !otpSent">Send Code</span>
               <span *ngIf="sendingOtp">Sending…</span>
               <span *ngIf="otpSent">Sent ✓</span>
@@ -54,21 +55,21 @@
           </div>
         </div>
 
-        <div class="form-group slide-down" *ngIf="otpSent">
+        <div class="form-group slide-down" *ngIf="backendEnabled && otpSent">
           <label class="form-label">Verification OTP Code</label>
           <input class="form-input otp-code-field" type="text" placeholder="Enter 6-digit OTP code" [(ngModel)]="otpCode" name="otpCode" maxlength="6" />
           <p class="otp-info-msg">A 6-digit verification code has been sent to your email.</p>
         </div>
 
         <div class="form-group">
-          <label class="form-label">Service Interested In</label>
+          <label class="form-label">What can I help with?</label>
           <select class="form-select" [(ngModel)]="form.service" name="service">
-            <option value="">Select a service…</option>
+            <option value="">Select a topic…</option>
             <option *ngFor="let s of services" [value]="s">{{ s }}</option>
           </select>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" *ngIf="backendEnabled">
           <label class="form-label">Attach Project Brief / CV (Optional)</label>
           <div class="file-upload-wrapper">
             <input class="file-upload-input" type="file" id="contactFile" (change)="onFileChange($event)" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip" />
@@ -81,14 +82,15 @@
 
         <div class="form-group">
           <label class="form-label">Message</label>
-          <textarea class="form-textarea" placeholder="Tell us about your project…" [(ngModel)]="form.message" name="message"></textarea>
+          <textarea class="form-textarea" placeholder="Tell me about your project or role…" [(ngModel)]="form.message" name="message"></textarea>
         </div>
 
-        <button class="form-submit btn btn-primary" (click)="submit()" [disabled]="sending || sent || !otpSent || !otpCode || otpCode.length !== 6">
-          <span *ngIf="!sending && !sent">Send Message →</span>
+        <button class="form-submit btn btn-primary" (click)="submit()" [disabled]="!canSubmit">
+          <span *ngIf="!sending && !sent">{{ backendEnabled ? 'Send Message →' : 'Send via Email →' }}</span>
           <span *ngIf="sending">Sending…</span>
-          <span *ngIf="sent" class="sent-msg">✓ Message Sent!</span>
+          <span *ngIf="sent" class="sent-msg">✓ {{ backendEnabled ? 'Message Sent!' : 'Email app opened' }}</span>
         </button>
+        <p class="form-note" *ngIf="!backendEnabled">✉️ Opens your email app with the message ready to send to {{ ownerEmail }}.</p>
       </div>
 
     </div>

@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChatbotService } from '../../services/chatbot.service';
 
@@ -9,7 +9,7 @@ import { ChatbotService } from '../../services/chatbot.service';
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent implements OnInit, OnDestroy {
   scrolled = false;
   mobileOpen = false;
   activeSection = 'home';
@@ -18,7 +18,10 @@ export class NavbarComponent implements OnInit {
 
   layout: 'navbar' | 'sidebar' = 'navbar';
   
-  constructor(private chatbotService: ChatbotService) {}
+  private scrollRaf = 0;
+  private offScroll?: () => void;
+
+  constructor(private chatbotService: ChatbotService, private zone: NgZone) {}
   
   toggleChat(): void {
     this.chatbotService.toggle();
@@ -33,16 +36,32 @@ export class NavbarComponent implements OnInit {
     { id: 'contact',   label: 'Contact',   icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' }
   ];
 
-  @HostListener('window:scroll')
-  onScroll(): void {
-    this.scrolled = window.scrollY > 20;
-    this.updateActiveSection();
+  /** rAF-throttled, outside Angular; re-enters the zone only when something visible changes. */
+  private onScroll = (): void => {
+    if (this.scrollRaf) return;
+    this.scrollRaf = requestAnimationFrame(() => {
+      this.scrollRaf = 0;
+      const scrolled = window.scrollY > 20;
+      const active = this.computeActiveSection();
+      if (scrolled !== this.scrolled || active !== this.activeSection) {
+        this.zone.run(() => { this.scrolled = scrolled; this.activeSection = active; });
+      }
+    });
+  };
+
+  ngOnDestroy(): void {
+    this.offScroll?.();
+    cancelAnimationFrame(this.scrollRaf);
   }
 
   ngOnInit(): void {
     this.isDarkMode = localStorage.getItem('theme') !== 'light';
     this.applyTheme();
     this.updateActiveSection();
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      this.offScroll = () => window.removeEventListener('scroll', this.onScroll);
+    });
   }
 
   toggleTheme(): void {
@@ -80,6 +99,10 @@ export class NavbarComponent implements OnInit {
   }
 
   updateActiveSection(): void {
+    this.activeSection = this.computeActiveSection();
+  }
+
+  private computeActiveSection(): string {
     const sections = ['home', 'services', 'portfolio', 'about', 'career', 'contact'];
     let currentSection = 'home';
     const threshold = (window.innerHeight * 0.4); // 40% threshold from top
@@ -93,7 +116,7 @@ export class NavbarComponent implements OnInit {
         }
       }
     }
-    this.activeSection = currentSection;
+    return currentSection;
   }
 
   scrollTo(id: string): void {
@@ -112,6 +135,11 @@ export class NavbarComponent implements OnInit {
     } else {
       location.hash = id;
     }
+  }
+
+  openDesign(): void {
+    this.mobileOpen = false;
+    window.dispatchEvent(new CustomEvent('open-style-switcher'));
   }
 
   toggleMobile(): void {

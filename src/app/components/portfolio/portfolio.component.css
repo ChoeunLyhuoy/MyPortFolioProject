@@ -443,3 +443,25 @@
   animation: dropIn 0.4s ease-out forwards;
 }
 
+
+
+/* v3 phone: tabs stay on one line and scroll sideways */
+@media (max-width: 768px) {
+  .portfolio-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+  }
+  .portfolio-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    scroll-snap-align: start;
+  }
+  .portfolio-controls { margin-bottom: 36px; }
+}

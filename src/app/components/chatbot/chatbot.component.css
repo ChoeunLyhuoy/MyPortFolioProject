@@ -619,3 +619,18 @@
     right: -10px; /* Slight offset for better fit */
   }
 }
+
+
+/* v3: follow the active design palette */
+.chat-toggle {
+  background: var(--grad);
+  box-shadow: 0 10px 25px -6px var(--glow);
+}
+.chat-toggle:hover { box-shadow: 0 15px 30px -6px var(--glow); }
+
+@media (max-width: 768px) {
+  .chat-toggle { width: 54px; height: 54px; }
+}
+@media (max-width: 1024px) {
+  :host-context(body.sidebar-layout) .chatbot-container { bottom: 110px; }
+}

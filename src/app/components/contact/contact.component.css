@@ -45,7 +45,27 @@
   padding: 16px 20px;
   transition: var(--transition);
 }
-.contact-item:hover { border-color: var(--blue); transform: translateX(4px); }
+.contact-item:hover { border-color: var(--blue); transform: translateX(6px); box-shadow: 0 12px 30px -12px var(--glow); }
+button.contact-item { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.item-text { flex: 1; min-width: 0; }
+.item-val { overflow-wrap: break-word; word-break: normal; }
+.item-hint {
+  font-family: var(--font-m);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s, transform 0.3s var(--ease-out);
+  white-space: nowrap;
+}
+.contact-item:hover .item-hint, .contact-item:focus-visible .item-hint { opacity: 1; transform: none; }
+@media (hover: none) { .item-hint { opacity: 0.8; transform: none; } }
+@media (max-width: 480px) {
+  .item-hint { display: none; }
+  .contact-item { padding: 14px 16px; gap: 14px; }
+  .item-val { font-size: 0.88rem; }
+}
+.form-note { margin-top: 14px; font-size: 0.82rem; color: var(--text-dim); text-align: center; }
 .contact-ico {
   width: 44px; height: 44px;
   background: rgba(37,99,235,.15);

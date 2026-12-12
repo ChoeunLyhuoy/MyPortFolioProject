@@ -1,23 +1,31 @@
 <section id="home" class="hero">
   <!-- Section Specific Glows -->
-  <div class="hero-glow glow-circle glow-1 floating"></div>
-  <div class="hero-glow glow-circle glow-2 floating-slow"></div>
+  <div class="hero-glow glow-circle glow-1"></div>
+  <div class="hero-glow glow-circle glow-2"></div>
 
   <div class="container">
     <div class="hero-grid">
 
       <!-- Left Content -->
       <div class="hero-left">
-        <p class="hero-label">// Passionate Full Stack & Mobile Developer</p>
-        <h1 class="hero-title reveal">
-          Choeun<br>
-          <span class="highlight">Lyhuoy</span>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Available for new projects
+        </div>
+        <p class="hero-label">// <span #role class="role-text">Full Stack &amp; Mobile Developer</span></p>
+        <h1 class="hero-title" aria-label="Choeun Lyhuoy">
+          <span class="title-line" aria-hidden="true">
+            <span class="char" *ngFor="let ch of firstName; let i = index" [style.animation-delay.ms]="450 + i * 55">{{ ch }}</span>
+          </span>
+          <span class="title-line highlight-line" aria-hidden="true">
+            <span class="char highlight" *ngFor="let ch of lastName; let i = index" [style.animation-delay.ms]="450 + (firstName.length + i) * 55" [style.background-size]="(lastName.length * 100) + '% 100%'" [style.background-position]="(i / (lastName.length - 1) * 100) + '% 0'">{{ ch }}</span>
+          </span>
         </h1>
         <p class="hero-desc reveal">
           I'm an Information Technology graduate from RUPP with a strong passion for Full Stack development. I specialize in building robust web applications, RESTful APIs, and seamless software experiences using modern technologies.
         </p>
         <div class="hero-actions reveal">
-          <button class="btn btn-primary" (click)="scrollTo('portfolio')">View Our Work ↗</button>
+          <button class="btn btn-primary" (click)="scrollTo('portfolio')">View My Work ↗</button>
           <button class="btn btn-outline" (click)="scrollTo('contact')">Let's Talk →</button>
         </div>
         <div class="hero-stats reveal">
@@ -26,16 +34,37 @@
             <div class="stat-label">{{ s.label }}</div>
           </div>
         </div>
+
+        <!-- Terminal card: shown on tablet/phone where the 3D orb is hidden -->
+        <div class="hero-terminal" aria-label="Developer summary">
+          <div class="term-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <em>~/lyhuoy — zsh</em>
+          </div>
+          <div class="term-body">
+            <p class="ln" style="--i:0"><b>$</b> whoami</p>
+            <p class="ln out" style="--i:1">choeun_lyhuoy <i>· full-stack &amp; mobile dev</i></p>
+            <p class="ln" style="--i:2"><b>$</b> cat stack.json</p>
+            <p class="ln out" style="--i:3">{{ '{' }}</p>
+            <p class="ln out ind" style="--i:4"><s>"web"</s>: [<u>"Angular"</u>, <u>"React"</u>],</p>
+            <p class="ln out ind" style="--i:5"><s>"api"</s>: [<u>"Spring Boot"</u>, <u>"NestJS"</u>],</p>
+            <p class="ln out ind" style="--i:6"><s>"mobile"</s>: [<u>"Flutter"</u>]</p>
+            <p class="ln out" style="--i:7">{{ '}' }}</p>
+            <p class="ln" style="--i:8"><b>$</b> status --now</p>
+            <p class="ln out ok" style="--i:9">● open to work · Phnom Penh, KH</p>
+            <p class="ln" style="--i:10"><b>$</b> <span class="caret"></span></p>
+          </div>
+        </div>
       </div>
 
       <!-- Right Visual -->
-      <div class="hero-visual" [style.transform]="'translate3d(' + parallaxOffset.x + 'px,' + parallaxOffset.y + 'px, 0)'">
+      <div class="hero-visual" #visual>
         <div class="hero-blob">
           <div class="orbit orbit-1"></div>
           <div class="orbit orbit-2"></div>
           
           <div class="icon-grid">
-            <div class="icon-card" *ngFor="let card of iconCards" [title]="card.label">
+            <div class="icon-card" *ngFor="let card of iconCards; let i = index" [title]="card.label" [style.--d]="i" [style.--z]="(20 + (i * 7) % 50) + 'px'">
               <img [src]="card.icon" [alt]="card.label" class="ico-img" [class.invert-me]="card.invert" loading="lazy">
               <span class="ico-label">{{ card.label }}</span>
             </div>

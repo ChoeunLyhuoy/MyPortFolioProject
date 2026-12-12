@@ -26,6 +26,7 @@
   --font-h:      'Outfit', sans-serif;
   --font-b:      'Inter', sans-serif;
   --font-m:      'JetBrains Mono', monospace;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --transition:  0.5s cubic-bezier(0.16, 1, 0.3, 1);
   --cursor-size: 8px;
   --cursor-glow: 36px;
@@ -83,6 +84,17 @@ body.theme-purple {
   --glow:      rgba(139, 92, 246, 0.3);
 }
 
+body.theme-sunset {
+  --blue:      #f97316;
+  --cyan:      #fb7185;
+  --indigo:    #f43f5e;
+  --accent:    #ea580c;
+  --grad:      linear-gradient(135deg, #f97316 0%, #f43f5e 100%);
+  --glow:      rgba(249, 115, 22, 0.3);
+}
+body.light-theme.theme-sunset { --cyan: #e11d48; --accent: #c2410c; }
+body.light-theme.theme-emerald { --cyan: #047857; --accent: #047857; }
+
 /* ── Border Radius Themes ── */
 body.corners-sharp {
   --radius: 0px;
@@ -106,10 +118,11 @@ html {
   scroll-padding-top: 80px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  cursor: none; /* Hide default cursor */
 }
 
-a, button, .btn, .icon-btn, .nav-logo {
+/* Native cursor is hidden only on desktop pointer devices (class set in AppComponent) */
+body.no-cursor,
+body.no-cursor a, body.no-cursor button, body.no-cursor .btn, body.no-cursor .icon-btn, body.no-cursor .nav-logo {
   cursor: none !important;
 }
 
@@ -165,43 +178,41 @@ body::before {
 }
 body.light-theme::before { display: none; }
 
-/* Custom Cursor Removed */
-/* ── Background Particles ── */
+/* ── Background base layer (3D scene renders on top of this) ── */
 .background-blobs {
   position: fixed; inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, var(--bg2) 0%, var(--bg) 100%);
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.15;
-  animation: blob-float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, color-mix(in srgb, var(--blue) 10%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, color-mix(in srgb, var(--cyan) 8%, transparent) 0%, transparent 60%),
+    var(--bg);
+  transition: background 0.6s ease;
 }
 
 body.bg-grid .background-blobs {
   background: var(--bg);
-  background-image: 
-    linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cyan) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cyan) 7%, transparent) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
+          mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
 }
-body.bg-grid .blob { display: none; }
+body.bg-clean .background-blobs { background: var(--bg); }
 
-body.bg-clean .background-blobs {
-  background: var(--bg);
-}
-body.bg-clean .blob { display: none; }
-
-@keyframes blob-float {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(10vw, 20vh) scale(1.2); }
-  66% { transform: translate(-5vw, 15vh) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
+/* ── Scroll progress ── */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 10002;
+  pointer-events: none;
+  box-shadow: 0 0 12px var(--glow);
 }
 
 /* ── Utility ── */
@@ -285,11 +296,11 @@ body.bg-clean .blob { display: none; }
 
 .glass-card:hover {
   background: var(--bg3);
-  border-color: rgba(6, 182, 212, 0.3); /* Cyan tint on edge */
+  border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
   transform: translateY(-8px) scale(1.01);
   box-shadow: 
     0 40px 100px -20px rgba(0,0,0,0.8), /* Deep dropping physical shadow */
-    0 0 40px rgba(6, 182, 212, 0.15), /* Glowing cyan aura */
+    0 0 40px color-mix(in srgb, var(--cyan) 15%, transparent),
     inset 0 1px 1px rgba(255, 255, 255, 0.15); /* Top premium gloss ridge */
 }
 @media (max-width: 768px) { .glass-card:hover { transform: none; box-shadow: none; border-color: var(--border); } }
@@ -344,14 +355,28 @@ body.bg-clean .blob { display: none; }
 /* ── Animations ── */
 .reveal {
   opacity: 0;
-  filter: blur(12px);
-  transform: translateY(60px);
-  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: perspective(1200px) translate3d(0, 50px, 0) rotateX(8deg);
+  transform-origin: 50% 100%;
+  transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out);
 }
 .reveal.visible {
   opacity: 1;
-  filter: blur(0);
-  transform: translateY(0);
+  transform: none;
+}
+
+/* ── 3D tilt (driven by --rx / --ry from AppComponent) ── */
+.is-tilting {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, -6px, 0) !important;
+  transition: transform 0.12s ease-out, box-shadow 0.4s, border-color 0.4s, background 0.4s !important;
+  will-change: transform;
+}
+.glass-card.is-tilting::before {
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+}
+body.light-theme .glass-card.is-tilting::before {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 8%, transparent) 0%, transparent 45%);
 }
 
 /* ── Floating Animation ── */
@@ -363,39 +388,31 @@ body.bg-clean .blob { display: none; }
 .floating { animation: float 6s ease-in-out infinite; }
 .floating-slow { animation: float 10s ease-in-out infinite; }
 
-/* ── CUSTOM CURSOR ── */
-.cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--cyan);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10001;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease-out, opacity 0.3s;
-}
-
+/* ── CUSTOM CURSOR (positioned via transform from AppComponent) ── */
+.cursor-dot,
 .cursor-outline {
   position: fixed;
   top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(-100px, -100px, 0);
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  z-index: 10001;
+  transition: opacity 0.3s, width 0.2s, height 0.2s;
+}
+.cursor-outline {
   width: 40px;
   height: 40px;
   border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
   z-index: 10000;
-  transform: translate(-50%, -50%);
-  transition: transform 0.2s ease-out, width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s, border-color 0.3s;
 }
-
-/* Hover States */
-body.cursor-hover .cursor-dot {
-  transform: translate(-50%, -50%) scale(0.4);
-  opacity: 0.5;
-}
-
+body.cursor-hover .cursor-dot { opacity: 0.4; width: 4px; height: 4px; }
 body.cursor-hover .cursor-outline {
   width: 70px;
   height: 70px;
@@ -403,15 +420,110 @@ body.cursor-hover .cursor-outline {
   border-color: var(--cyan);
   border-width: 2px;
 }
+body.cursor-click .cursor-outline { width: 30px; height: 30px; border-color: var(--title); }
 
-/* Click Animation */
-body.cursor-click .cursor-outline {
-  transform: translate(-50%, -50%) scale(0.8);
-  border-color: #fff;
+/* ── Motion preferences ── */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.15s !important;
+}
+body.reduce-motion .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .char { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 @media (max-width: 768px) {
   body.chat-active {
     overflow: hidden !important;
   }
+}
+
+/* ═══════════ v2 polish: animated borders, button shine ═══════════ */
+
+/* Rotating gradient border on card hover (registered property lets the angle animate) */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.glass-card:not(.chat-window):not(.tree-ui):not(.portfolio-card)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0 55%, var(--cyan) 72%, var(--blue) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.glass-card:not(.chat-window):not(.tree-ui):not(.portfolio-card):hover::after {
+  opacity: 1;
+  animation: borderSpin 3.5s linear infinite;
+}
+@keyframes borderSpin { to { --angle: 360deg; } }
+
+/* Light sweep across primary buttons */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-primary:hover::before { animation: btnShine 0.9s var(--ease-out); }
+@keyframes btnShine { to { left: 130%; } }
+
+/* Magnetic buttons glide back smoothly */
+.btn, .social-btn, .icon-btn { transition: var(--transition), translate 0.35s var(--ease-out); }
+
+/* Section label line grows in when revealed */
+.reveal .section-label::before,
+.section-label::before { transform-origin: left; animation: labelLine 1.2s var(--ease-out) both; }
+@keyframes labelLine { from { transform: scaleX(0); } }
+
+/* Keyboard focus that matches the theme */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+
+/* ═══════════ v3: professional section numbering (01 — WHAT WE OFFER) ═══════════ */
+main { counter-reset: section; }
+main .section-label { counter-increment: section; }
+main .section-label::before {
+  content: counter(section, decimal-leading-zero);
+  width: auto;
+  height: auto;
+  padding-right: 56px;
+  background: linear-gradient(var(--accent), var(--accent)) right center / 40px 2px no-repeat;
+  color: var(--title);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: labelIn 1s var(--ease-out) both;
+}
+@keyframes labelIn { from { opacity: 0; background-size: 0 2px; } }
+@media (max-width: 480px) {
+  main .section-label::before { padding-right: 40px; background-size: 28px 2px; }
+}
+
+/* Phone polish: comfortable reading and tap targets */
+@media (max-width: 768px) {
+  .section-sub { line-height: 1.7; }
+  .btn { min-height: 48px; }
+  .glass-card:hover { transform: none; }
 }

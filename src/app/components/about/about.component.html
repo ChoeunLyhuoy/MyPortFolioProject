@@ -17,7 +17,8 @@
           <a class="about-cv-btn" 
              href="assets/Choeun_Lyhuoy_CV.pdf" 
              [target]="isMobile ? '_blank' : '_self'" 
-             [attr.download]="isMobile ? null : 'Choeun_Lyhuoy_CV.pdf'">
+             [attr.download]="isMobile ? null : 'Choeun_Lyhuoy_CV.pdf'"
+             (click)="onCvClick($event)">
             Save CV 📥
           </a>
           <div class="metrics-grid">
@@ -63,12 +64,12 @@
     <!-- CTA Banner -->
     <div class="cta-banner glass-card reveal">
       <div class="cta-content">
-        <h2>Ready to Discuss Your Project?</h2>
-        <p>Book a free 30-minute strategy call to explore how we can bring your ideas to life.</p>
+        <h2>Have a Project or Role in Mind?</h2>
+        <p>Let's talk about how I can help your team build reliable web, API and mobile solutions.</p>
       </div>
       <div class="cta-btns">
-        <button class="btn btn-primary" (click)="scrollTo('contact')">Schedule a Call ↗</button>
-        <button class="btn btn-outline" (click)="scrollTo('portfolio')">See Our Work</button>
+        <button class="btn btn-primary" (click)="scrollTo('contact')">Get in Touch ↗</button>
+        <button class="btn btn-outline" (click)="scrollTo('portfolio')">See My Work</button>
       </div>
     </div>
 

@@ -1,0 +1,131 @@
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10003;
+}
+
+/* ── Toasts ── */
+.toast-stack {
+  position: fixed;
+  top: calc(var(--nav-h) + 16px);
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10004;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(360px, calc(100vw - 40px));
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--bg2) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.5s var(--ease-out);
+  cursor: pointer;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate3d(40px, 0, 0) scale(0.96); }
+}
+.toast-ico { font-size: 1.4rem; line-height: 1; }
+.toast-body { display: flex; flex-direction: column; line-height: 1.35; }
+.toast-body strong { color: var(--title); font-size: 0.92rem; }
+.toast-body small { color: var(--text-dim); font-size: 0.8rem; }
+.toast-bar {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--grad);
+  transform-origin: left;
+  animation: toastBar 3.6s linear forwards;
+}
+@keyframes toastBar { to { transform: scaleX(0); } }
+
+/* ── Back to top ── */
+.to-top {
+  position: fixed;
+  left: 24px;
+  bottom: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg2) 85%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--title);
+  display: grid;
+  place-items: center;
+  z-index: 8000;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.8);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.5s var(--ease-out);
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover .arrow { transform: translateY(-3px); }
+.to-top svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--border); stroke-width: 3; }
+.ring { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; }
+.arrow { font-weight: 800; font-size: 1.1rem; transition: transform 0.3s var(--ease-out); }
+
+:host-context(body.sidebar-layout) .to-top { left: 112px; }
+@media (max-width: 1024px) {
+  .to-top { left: 20px; bottom: 24px; width: 44px; height: 44px; }
+  :host-context(body.sidebar-layout) .to-top { left: 20px; bottom: 114px; }
+  .toast-stack { top: calc(var(--nav-h) + 10px); right: 12px; left: 12px; align-items: center; }
+  .toast { width: 100%; max-width: 420px; padding: 12px 14px; }
+}
+
+/* ── Shortcuts modal ── */
+.kb-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 10005;
+  animation: fade 0.25s ease;
+}
+@keyframes fade { from { opacity: 0; } }
+.kb-modal {
+  width: min(440px, 92vw);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+  animation: pop 0.45s var(--ease-out);
+}
+@keyframes pop { from { opacity: 0; transform: perspective(800px) rotateX(18deg) translateY(20px) scale(0.95); } }
+.kb-kicker { font-family: var(--font-m); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cyan); }
+.kb-modal h3 { font-family: var(--font-h); color: var(--title); font-size: 1.5rem; margin-bottom: 18px; }
+.kb-modal li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.92rem; }
+.keys { display: flex; gap: 6px; }
+kbd {
+  font-family: var(--font-m);
+  font-size: 0.8rem;
+  min-width: 28px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  color: var(--title);
+}
+.kb-hint { margin-top: 16px; font-size: 0.8rem; color: var(--text-dim); font-style: italic; }
